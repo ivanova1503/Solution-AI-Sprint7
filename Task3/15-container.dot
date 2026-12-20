@@ -1,0 +1,27 @@
+digraph C4 {
+graph [bgcolor="white",fontname="Arial",fontsize=19,fontcolor="#122B49",rankdir=TB,pad=0.28,nodesep=0.35,ranksep=0.47,labelloc=t,label="15   /   Контейнеры планирования нагрузки"];
+node [shape=box,style="filled,rounded",fontname="Arial",fontsize=12,margin="0.18,0.12",color="#ffffff",fontcolor="white"];
+edge [fontname="Arial",fontsize=10,color="#506680",fontcolor="#233F57",arrowsize=0.7];
+subgraph cluster_0 { label="B7   ·   Источники"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+pbx [fillcolor="#536477",label="[Внешняя система]\nАТС"];
+cal [fillcolor="#536477",label="[Внешняя система]\nКалендарь кампаний"];
+}
+subgraph cluster_1 { label="Аналитический контур"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+load [fillcolor="#17598D",label="[Контейнер]\nЗагрузка · SQL"];
+db [fillcolor="#14645E",label="[Хранилище]\nВременные ряды"];
+job [fillcolor="#17598D",label="[Контейнер]\nНочной прогноз · Python"];
+plan [fillcolor="#17598D",label="[Контейнер]\nРасчёт смен по нормативам"];
+}
+subgraph cluster_2 { label="B8   ·   Планирование"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+user [fillcolor="#163452",label="[Человек]\nПланировщик"];
+wfm [fillcolor="#536477",label="[Внешняя система]\nСистема смен"];
+}
+pbx -> load [label="Агрегаты"];
+cal -> load [label="Известные даты"];
+load -> db [label="Ряд по очереди"];
+db -> job [label="Лаги и календарь"];
+job -> plan [label="P50 и P90"];
+db -> plan [label="Сезонный резерв"];
+plan -> user [label="Проект графика"];
+user -> wfm [label="Утверждение"];
+}

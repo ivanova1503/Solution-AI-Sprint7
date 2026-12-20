@@ -1,0 +1,36 @@
+digraph C4 {
+graph [bgcolor="white",fontname="Arial",fontsize=19,fontcolor="#122B49",rankdir=TB,pad=0.28,nodesep=0.35,ranksep=0.47,labelloc=t,label="01   /   Компоненты контейнера ранжирования"];
+node [shape=box,style="filled,rounded",fontname="Arial",fontsize=12,margin="0.18,0.12",color="#ffffff",fontcolor="white"];
+edge [fontname="Arial",fontsize=10,color="#506680",fontcolor="#233F57",arrowsize=0.7];
+subgraph cluster_0 { label="B1   ·   Вход банка"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+q [fillcolor="#17598D",label="[Контейнер]\nБрокер и витрина"];
+}
+subgraph cluster_1 { label="Ранжирование · Python"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+gate [fillcolor="#17598D",label="[Компонент]\nСхема, дедупликация, сроки"];
+pick [fillcolor="#17598D",label="[Компонент]\nОтбор контроля и резерва"];
+feature [fillcolor="#17598D",label="[Компонент]\nАгрегаты на время события"];
+scale [fillcolor="#17598D",label="[Компонент]\nПроцентиль по сегменту"];
+rules [fillcolor="#17598D",label="[Компонент]\nКвоты, возраст и проверка"];
+out [fillcolor="#17598D",label="[Компонент]\nЗапись проекции и метрик"];
+}
+subgraph cluster_2 { label="B4   ·   Изолированное исполнение"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+model [fillcolor="#78448A",label="[Модель]\nIsolation Forest · CPU"];
+}
+subgraph cluster_3 { label="B2   ·   Поставка"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+reg [fillcolor="#536477",label="[Внешняя система]\nРеестр"];
+}
+subgraph cluster_4 { label="B3   ·   Выдача"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+ui [fillcolor="#17598D",label="[Контейнер]\nПроекция → рабочее место"];
+}
+q -> gate [label="События"];
+gate -> pick [label="Уникальные ID"];
+pick -> feature [label="Свободная часть"];
+pick -> rules [label="Обязательные и контроль"];
+feature -> model [label="Вектор"];
+feature -> rules [label="Нет истории"];
+reg -> model [label="Подписанный пакет"];
+model -> scale [label="Сырая оценка"];
+scale -> rules [label="Ранг"];
+rules -> out [label="Проверенный ответ"];
+out -> ui [label="ID, маршрут, причины"];
+}

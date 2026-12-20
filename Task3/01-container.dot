@@ -1,0 +1,33 @@
+digraph C4 {
+graph [bgcolor="white",fontname="Arial",fontsize=19,fontcolor="#122B49",rankdir=TB,pad=0.28,nodesep=0.35,ranksep=0.47,labelloc=t,label="01   /   RetailBank     •     Контейнеры приоритизации"];
+node [shape=box,style="filled,rounded",fontname="Arial",fontsize=12,margin="0.18,0.12",color="#ffffff",fontcolor="white"];
+edge [fontname="Arial",fontsize=10,color="#506680",fontcolor="#233F57",arrowsize=0.7];
+subgraph cluster_0 { label="B1   ·   Платёжный контур"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+core [fillcolor="#536477",label="[Внешняя система]\nАБС и правила контроля"];
+hist [fillcolor="#536477",label="[Внешняя система]\nВитрина операций"];
+}
+subgraph cluster_1 { label="Сервис приоритизации"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+q [fillcolor="#17598D",label="[Контейнер]\nБрокер сигналов · Kafka"];
+rank [fillcolor="#17598D",label="[Контейнер]\nРанжирование · Python"];
+db [fillcolor="#14645E",label="[Хранилище]\nПроекция и аудит · PostgreSQL"];
+ui [fillcolor="#17598D",label="[Контейнер]\nРабочее место · Web API"];
+}
+subgraph cluster_2 { label="B2   ·   Поставка моделей"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+reg [fillcolor="#536477",label="[Внешняя система]\nРеестр артефактов"];
+}
+subgraph cluster_3 { label="B3   ·   Финмониторинг"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+person [fillcolor="#163452",label="[Человек]\nАналитик"];
+cases [fillcolor="#536477",label="[Внешняя система]\nШтатная очередь и дела"];
+}
+core -> q [label="ID и срок"];
+core -> cases [label="Все сигналы напрямую"];
+hist -> rank [label="Срез на дату"];
+reg -> rank [label="Версия и веса"];
+q -> rank [label="Микропакет"];
+rank -> db [label="Порядок и причины"];
+db -> ui [label="Проверенная проекция"];
+cases -> ui [label="Исходный порядок"];
+ui -> person [label="Карточка"];
+person -> cases [label="Заключение"];
+cases -> db [label="Метки с датой"];
+}

@@ -1,0 +1,30 @@
+digraph C4 {
+graph [bgcolor="white",fontname="Arial",fontsize=19,fontcolor="#122B49",rankdir=TB,pad=0.28,nodesep=0.35,ranksep=0.47,labelloc=t,label="02   /   Контейнеры оцифровки документов"];
+node [shape=box,style="filled,rounded",fontname="Arial",fontsize=12,margin="0.18,0.12",color="#ffffff",fontcolor="white"];
+edge [fontname="Arial",fontsize=10,color="#506680",fontcolor="#233F57",arrowsize=0.7];
+subgraph cluster_0 { label="B5   ·   Внешний ввод"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+client [fillcolor="#163452",label="[Человек]\nЗаявитель"];
+}
+subgraph cluster_1 { label="Кредитный контур"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+gate [fillcolor="#17598D",label="[Контейнер]\nЗагрузка и изоляция PDF"];
+store [fillcolor="#14645E",label="[Хранилище]\nОригиналы · S3 банка"];
+queue [fillcolor="#17598D",label="[Контейнер]\nОчередь страниц"];
+ocr [fillcolor="#17598D",label="[Контейнер]\nOCR · локальный CPU"];
+valid [fillcolor="#17598D",label="[Контейнер]\nПроверка полей · API"];
+web [fillcolor="#17598D",label="[Контейнер]\nФорма сверки"];
+}
+subgraph cluster_2 { label="B6   ·   Рабочая зона"; style=dashed; color="#647F95"; fontsize=13; margin=16;
+person [fillcolor="#163452",label="[Человек]\nАндеррайтер"];
+core [fillcolor="#536477",label="[Внешняя система]\nКредитная система"];
+}
+client -> gate [label="Скан"];
+gate -> store [label="Версия"];
+gate -> queue [label="ID страницы"];
+store -> ocr [label="Растр"];
+queue -> ocr [label="Задание"];
+ocr -> valid [label="Текст и рамки"];
+valid -> web [label="Черновик"];
+store -> web [label="Оригинал"];
+web -> person [label="Сверка"];
+person -> core [label="Подтверждённые поля"];
+}
